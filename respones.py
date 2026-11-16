@@ -3,6 +3,7 @@ import os
 import math
 from objects import Person
 from objects import kingCrimson
+import glicko
 import ai
 
 def get_place(array,id):
@@ -298,34 +299,170 @@ def quote_add(text):
             fin.close()
             return "Quote added sucsessully!"
 
+
+def update_ratings():
+    """updates the ratings for the given game
+    
+    Arguemnts:
+        game: ID of game
+        
+    Returns:
+        0: task sucsessful"""
+
+    print(0)
+    game_list = []
+    fin = open("kingCrimson/matches.txt","r")
+    while True:
+        balls = fin.readline().strip()
+        if(balls == ""): break
+        game_list.append(balls)
+    fin.close()
+    print(1)
+    player_list = []
+    fin = open("kingCrimson/songs.txt","r")
+    while True:
+            balls = fin.readline().strip()
+            if(balls == ""): break
+            player_list.append(kingCrimson(balls.split("|")))
+    fin.close()
+    print(222)
+    for i in range(len(game_list)):
+        print(21)
+        print(game_list[i].split(",")[0].strip())
+        #pull the winer and lser of the current match
+        winner = int(game_list[i].split(",")[0].strip())
+        loser = int(game_list[i].split(",")[1].strip())
+        print(3)
+        #Calculate the two players gRD though could probably just do this for everyone elsewhere to prevent repeat
+        player_list[winner].gRD = glicko.gRD(player_list[winner].RD)
+        player_list[loser].gRD = glicko.gRD(player_list[loser].RD)
+        print(4)
+        #Pull Es values because we are going to be using them a few times
+        Es_winner = glicko.Es(player_list[loser].gRD,player_list[winner].rating,player_list[loser].rating)
+        Es_loser = glicko.Es(player_list[winner].gRD,player_list[loser].rating,player_list[winner].rating)
+        print(5)
+        #Add the values to d2 (not yet multiplied by q2)
+        player_list[winner].d2sum += player_list[loser].gRD**2 * Es_loser * (1-Es_loser)
+        player_list[loser].d2sum += player_list[winner].gRD**2 * Es_winner * (1-Es_winner)
+        print(6)
+        """#add the values to the scoresum (also here is where draws come into accout)
+        if(game_list[i].tie == "True"):
+            player_list[winner].scoresum += player_list[loser].gRD * (.5-Es_winner)
+            player_list[loser].scoresum += player_list[winner].gRD * (.5-Es_loser)
+            player_list[winner].ties += 1
+            player_list[loser].ties += 1
+        else:"""
+        player_list[winner].scoresum += player_list[loser].gRD * (1-Es_winner)
+        player_list[loser].scoresum += player_list[winner].gRD * (0-Es_loser)
+        #player_list[winner].wins += 1
+        #player_list[loser].loses += 1
+        #indent up to here if docstring is removed
+    print(7)
+    #Update each players r and RD (Also make sure to skip users who didn't play to avoid division by 0)
+    for i in range(len(player_list)):
+        if(player_list[i].d2sum != 0):
+            #first, multiply d2 by q2
+            player_list[i].d2sum *= glicko.q()**2
+            player_list[i].d2sum = (player_list[i].d2sum)**-1
+            print(player_list[i].d2sum)
+            #Update their rating
+            player_list[i].rating += (glicko.q()*player_list[i].scoresum/((1/player_list[i].RD**2)+(1/player_list[i].d2sum)))
+            #Finally, update their RD
+            player_list[i].RD = math.sqrt(((1/player_list[i].RD**2)+(1/player_list[i].d2sum))**-1)
+    print(8)
+    #clear game log
+    fout = open("kingCrimson/matches.txt","w")
+    fout.close()
+    print(9)
+    fout = open("kingCrimson/songs.txt","w")
+    for i in range(len(player_list)):
+        fout.write(player_list[i].tostr() + "\n")
+    fout.close()
+    print(10)
+    #Finally, randomize the songs
+    num = []
+    for i in range(10):
+        num.append(randint(0,106))
+    file = []
+    fin = open("global.txt","r")
+    while True:
+        crap = fin.readline()
+        if(crap == ""):
+            break
+        file.append(fin.readline)
+    fin.close()
+    print(11)
+    fout = open("global.txt","w")
+    fout.write(str(file[0]))
+    fout.write(str(file[1]))
+    fout.write(f"King Crimson:{num[0]},{num[1]},{num[2]},{num[3]},{num[4]},{num[5]},{num[6]},{num[7]},{num[8]},{num[9]}\n")
+    if(len(crap) > 3):
+        for i in range (3,len(crap)):
+            fout.write(file[i])
+    fout.close()
+
+
+
+    return 0
+
 def king_crimson(text):
+    print(text)
     """Everything done with our king Crimson rankings"""
     #Get the song list, because it wil be useful for everything
     songs = []
     fin = open("kingCrimson/songs.txt","r")
-
+    print("wtf")
     while True:
-        text = fin.readline()
-        if(text == ""): break
-        songs.append(kingCrimson(text.split(",")))
+        balls = fin.readline()
+        if(balls == ""): break
+        songs.append(kingCrimson(balls.split("|")))
     fin.close()
+    print("wtf2")
+    fin = open("global.txt","r")
+    #skip to line 3, no need to make a for loop with how little I have to skip
+    fin.readline()
+    fin.readline()
+    list = fin.readline()
+    list = list.split(":")[1].split(",")
+    fin.close()
+    print("wtf3")
 
-
-    if(text == "matches"):
+    if(text.startswith("matches")):
         #Shows todays matches
-        fin = open("global.txt","r")
-        #skip to line 3, no need to make a for loop with how little I have to skip
-        fin.readline()
-        fin.readline()
-        text = fin.readline().split(":")[1].split(",")
-        fin.close()
-        match = f"Match 1. (A):{songs[int(text[0])].name} vs (B):{songs[int(text[1])].name}\n"
-        match += f"Match 2. (A):{songs[int(text[2])].name} vs (B):{songs[int(text[3])].name}\n"
-        match += f"Match 3. (A):{songs[int(text[4])].name} vs (B):{songs[int(text[5])].name}\n"
-        match += f"Match 4. (A):{songs[int(text[6])].name} vs (B):{songs[int(text[7])].name}\n"
-        match += f"Match 5. (A):{songs[int(text[8])].name} vs (B):{songs[int(text[9])].name}"
+        
+        match = "Todays Matches:\n"
+        match += f"Match 1. (A):{songs[int(list[0])].name} vs (B):{songs[int(list[1])].name}\n"
+        match += f"Match 2. (A):{songs[int(list[2])].name} vs (B):{songs[int(list[3])].name}\n"
+        match += f"Match 3. (A):{songs[int(list[4])].name} vs (B):{songs[int(list[5])].name}\n"
+        match += f"Match 4. (A):{songs[int(list[6])].name} vs (B):{songs[int(list[7])].name}\n"
+        match += f"Match 5. (A):{songs[int(list[8])].name} vs (B):{songs[int(list[9])].name}"
         return match
+    elif(text.startswith("rank")):
 
+        #Allowing a person to say which song they like more
+        ranking = text.split(" ")
+        shift = (int(ranking[1])-1) *2
+        if(ranking[2]=="a"):
+            Winner = 0
+            Loser = 1
+        elif(ranking[2]=="b"):
+            Winner = 1
+            Loser = 0
+        else: 
+            return f"{ranking[2]} is Invalid"
+        fout = open("kingCrimson/matches.txt","a")
+        fout.write(f"{list[Winner+shift]},{list[Loser+shift]}\n")
+        fout.close()
+        return f"{songs[int(list[Winner+shift])].name} Beat {songs[int(list[Loser+shift])].name}"
+        
+    elif(text.startswith("test")):
+        if(0==update_ratings()):
+            return "done"
+        else:
+            return "Fail"
+    
+    else:
+        return "Not a valid command, do `,kc help` for a list of valid commands"
 
 def help():
 

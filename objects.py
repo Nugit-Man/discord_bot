@@ -80,13 +80,15 @@ All Variables that will be used
 
 
 
-#The class per person
+#The class per king crimson songs
 class kingCrimson:
     def __init__(self,dump):
-         self.id = int(dump[0])
-         self.name = dump[1]
-         self.rating = float(dump[2])
-         self.RD = float(dump[3])
+         self.name = dump[0]
+         self.rating = float(dump[1])
+         self.RD = float(dump[2])
+         self.gRD = 0
+         self.scoresum = 0
+         self.d2sum = 0
     def tostr (self):
         #only used to write to file
-        return f"{self.id},{self.name},{self.rating},{self.RD}"
+        return f"{self.name},{self.rating},{self.RD}"

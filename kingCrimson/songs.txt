@@ -3,11 +3,11 @@ I Talk to the Wind,1500.0,350.0
 Epitaph,1500.0,350.0
 Moonchild,1500.0,350.0
 The Court of the Crimson King,1500.0,350.0
-Peace – A Beginning,1500.0,350.0
+Peace - A Beginning,1500.0,350.0
 Pictures of a City,1500.0,350.0
 Cadence and Cascade,1500.0,350.0
 In the Wake of Poseidon,1500.0,350.0
-Peace – A Theme,1500.0,350.0
+Peace - A Theme,1500.0,350.0
 Cat Food,1500.0,350.0
 The Devil's Triangle,1500.0,350.0
 Peace - An End,1500.0,350.0
