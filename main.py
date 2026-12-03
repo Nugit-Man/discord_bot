@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from discord import Intents, Client, Message
 from respones import get_response
 from respones import add_hourly
+from respones import update_ratings
 import time
 import asyncio
 
@@ -59,6 +60,8 @@ async def update_vc_file():
         await asyncio.sleep(0.9)
         if time.asctime().split(" ")[-2].split(":")[1] == "00" and time.asctime().split(" ")[-2].split(":")[2] == "00":
             add_hourly()
+            if(time.asctime().split(" ")[-2].split(":")[0] == "00"):
+                update_ratings()
             await asyncio.sleep(1)
 
 

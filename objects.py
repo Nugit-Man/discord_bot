@@ -12,8 +12,8 @@ class Person:
          self.key_count = int(dump[8])
          self.beef_dip_count = int(dump[9])
          self.beef_dip_rank = int(dump[10])
-         self.bank = [x for x in dump[11].split("|")]
-         self.days_no_gamble = int(dump[12])
+         self.cards = [x for x in dump[11].split("|")]
+         self.card_packs = int(dump[12])
          self.interest = [x for x in dump[13].split("|")]
          self.case_interest = int(dump[14])
          self.blackjack = dump[15]
@@ -27,7 +27,7 @@ class Person:
          self.money_streak = int(dump[23])
     def tostr (self):
         #only used to write to file
-        return f"{self.id},{self.name},{self.money},{self.wordles},{clean_up(self.inventory)},{clean_up(self.badges)},{clean_up(self.market)},{self.case_count},{self.key_count},{self.beef_dip_count},{self.beef_dip_rank},{clean_up(self.bank)},{self.days_no_gamble},{clean_up(self.interest)},{self.case_interest},{self.blackjack},{self.count},{self.items_purchased},{self.commands_run},{self.cs2},{clean_up(self.achievements)},{self.beer_count},{self.beer_rank},{self.money_streak}"
+        return f"{self.id},{self.name},{self.money},{self.wordles},{clean_up(self.inventory)},{clean_up(self.badges)},{clean_up(self.market)},{self.case_count},{self.key_count},{self.beef_dip_count},{self.beef_dip_rank},{clean_up(self.cards)},{self.card_packs},{clean_up(self.interest)},{self.case_interest},{self.blackjack},{self.count},{self.items_purchased},{self.commands_run},{self.cs2},{clean_up(self.achievements)},{self.beer_count},{self.beer_rank},{self.money_streak}"
     def blank (id,name):
         return f"{id},{name},0,0,,,,0,0,0,0,,0,,0,,0,0,0,0,,0,0,0"
 
@@ -56,8 +56,8 @@ All Variables that will be used
     Key Count
     Beef Dip Count
     Beef Dip Rank
-    Banks
-    Days no Gamble
+    Cards
+    Card Packs
     Interest Past 10 days
     Case Interest value
     Blackjack
@@ -91,4 +91,4 @@ class kingCrimson:
          self.d2sum = 0
     def tostr (self):
         #only used to write to file
-        return f"{self.name},{self.rating},{self.RD}"
+        return f"{self.name}|{self.rating}|{self.RD}"
