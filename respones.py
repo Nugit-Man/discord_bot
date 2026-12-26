@@ -547,9 +547,29 @@ def help():
     """
     Time to make an actual help command I guess
     """
-    return "Current Commands:\n```,ai\n,register\n,leaderboard\n,drink\n,beefdip\n,money\n,kc\n,shop\,buy```"
+    return "Current Commands:\n```,ai\n,register\n,leaderboard\n,drink\n,beefdip\n,money\n,kc\n,shop\n,buy\n,inventory```"
 
+def inventory(id):
+    """
+    Pulls someone's inventory and shows it to them
+    """
+    array = get_array()
+    place = get_place(array,id)
+    inv = "## General Items:\n"
+    inv += f"Kfrat Cases: {array[place].case_count}\n"
+    inv += f"CS2 Cases: {array[place].cs2}\n"
+    inv += f"Card Packs: {array[place].card_packs}\n"
+    inv += "## Case Items:\n"
+    if(len(array[place].inventory) == 0):
+        inv += "None\n"
+    inv += "## Badges:\n"   
+    if(len(array[place].badges) == 0):
+        inv += "None\n"
+    inv += "## Cards:\n"
+    if(len(array[place].cards) == 0):
+        inv += "None\n"
 
+    return inv
 
 #Response based on message sent
 def get_response(user_input: str,username, nameID, channel):
