@@ -279,7 +279,7 @@ def leaderboard(type):
         text += f"{i+1}: {low} by {by}\n"
         array.pop(spot)
     return text
-        
+
 def quote_add(text):
     """
     Adds a quote to the database if the person is found
@@ -298,7 +298,6 @@ def quote_add(text):
             fout.close()
             fin.close()
             return "Quote added sucsessully!"
-
 
 def update_ratings():
     """updates the ratings for the given game
@@ -389,7 +388,7 @@ def update_ratings():
         crap = fin.readline()
         if(crap == ""):
             break
-        file.append(fin.readline)
+        file.append(crap)
     fin.close()
     print(11)
     fout = open("global.txt","w")
@@ -405,27 +404,69 @@ def update_ratings():
 
     return 0
 
+def shop():
+    fin = open("shop.txt","r")
+    response = "## Shop:\n"
+    count = 1
+    while True:
+        text = fin.readline()
+        if(text==""):
+            break
+        response += f"{count}. {text.split(',')[1].strip()} for ${text.split(',')[0]}\n"
+        count += 1
+    fin.close()
+
+    return response
+
+def buy(text, id):
+    fin = open("shop.txt","r")
+    adress = int(text.split(" ")[1].strip())
+
+    for i in range(adress):
+        item = fin.readline()
+
+    #Make sure that the item is real
+    if(item == ""):
+        return "Not an item"
+
+    array = get_array()
+    place = get_place(array, id)
+
+    price = int(item.split(",")[0])
+
+    if(array[place].money < price):
+        return "Not enough money to buy this"
+
+    #Buy the item
+    array[place].money -= price
+    if(adress == 1):
+        array[place].case_count += 1
+    elif(adress == 2):
+        array[place].cs2 += 1
+    elif(adress == 3):
+        array[place].card_packs += 1
+
+    save_array(array)
+    return f"You have bought {item.split(',')[1].strip()}"
+
 def king_crimson(text):
     print(text)
     """Everything done with our king Crimson rankings"""
     #Get the song list, because it wil be useful for everything
     songs = []
     fin = open("kingCrimson/songs.txt","r")
-    print("wtf")
     while True:
         balls = fin.readline()
         if(balls == ""): break
         songs.append(kingCrimson(balls.split("|")))
     fin.close()
-    print("wtf2")
     fin = open("global.txt","r")
     #skip to line 3, no need to make a for loop with how little I have to skip
     fin.readline()
     fin.readline()
     list = fin.readline()
-    list = list.split(":")[1].split(",")
+    list = list.strip().split(":")[1].split(",")
     fin.close()
-    print("wtf3")
 
     if(text.startswith("matches")):
         #Shows todays matches
@@ -454,13 +495,50 @@ def king_crimson(text):
         fout.write(f"{list[Winner+shift]},{list[Loser+shift]}\n")
         fout.close()
         return f"{songs[int(list[Winner+shift])].name} Beat {songs[int(list[Loser+shift])].name}"
-        
-    elif(text.startswith("test")):
-        if(0==update_ratings()):
-            return "done"
-        else:
-            return "Fail"
+
     
+    elif(text.startswith(",help")):
+        return "`,kc matches` look at todays current matches\n`,kc rank <num> <A/B>` vote that in match <num> that <A/B> is better"
+    elif(text.startswith("leaderboard")):
+        fin = open("kingCrimson/songs.txt","r")
+        songs = []
+        while True:
+            balls = fin.readline().strip()
+            if(balls == ""): break
+            songs.append(kingCrimson(balls.split("|")))
+        fin.close()
+        leaderboard = ""
+        if(text == "leaderboard bottom"):
+            for i in range(min(10,len(songs))):
+                low = 10000.0
+                by = ""
+                spot = -1
+                for j in range(len(songs)):
+                    check = songs[j].rating
+                    if(check<low):
+                        low = check
+                        by = songs[j].name
+                        spot = j
+                leaderboard += f"{i+1}: {by}\n"
+                songs.pop(spot)
+            return leaderboard
+        else:
+            for i in range(min(10,len(songs))):
+                low = 0.0
+                by = ""
+                spot = -1
+                for j in range(len(songs)):
+                    check = songs[j].rating
+                    if(check>low):
+                        low = check
+                        by = songs[j].name
+                        spot = j
+                leaderboard += f"{i+1}: {by}\n"
+                songs.pop(spot)
+            return leaderboard
+
+
+
     else:
         return "Not a valid command, do `,kc help` for a list of valid commands"
 
@@ -469,7 +547,9 @@ def help():
     """
     Time to make an actual help command I guess
     """
-    return "Current Commands:\n```,ai\n,register\n,leaderboard\n,drink\n,beefdip\n,money\nkc```"
+    return "Current Commands:\n```,ai\n,register\n,leaderboard\n,drink\n,beefdip\n,money\n,kc\n,shop\,buy```"
+
+
 
 #Response based on message sent
 def get_response(user_input: str,username, nameID, channel):
@@ -587,6 +667,12 @@ def get_response(user_input: str,username, nameID, channel):
             text = "You are not registered"
         else:
             text = drinks(nameID)
+    
+    #Shop and buy
+    elif(lowered.startswith(",shop")):
+        text = shop()
+    elif(lowered.startswith(",buy")):
+        text = buy(lowered,nameID)
 
     #Beef dip command
     elif(lowered.startswith(",beef dip")):

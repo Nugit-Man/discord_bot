@@ -1,107 +1,107 @@
-21st Century Schizoid Man,1500.0,350.0
-I Talk to the Wind,1500.0,350.0
-Epitaph,1500.0,350.0
-Moonchild,1500.0,350.0
-The Court of the Crimson King,1500.0,350.0
-Peace - A Beginning,1500.0,350.0
-Pictures of a City,1500.0,350.0
-Cadence and Cascade,1500.0,350.0
-In the Wake of Poseidon,1500.0,350.0
-Peace - A Theme,1500.0,350.0
-Cat Food,1500.0,350.0
-The Devil's Triangle,1500.0,350.0
-Peace - An End,1500.0,350.0
-Cirkus,1500.0,350.0
-Indoor Games,1500.0,350.0
-Happy Family,1500.0,350.0
-Lady of the Dancing Water,1500.0,350.0
-Lizard,1500.0,350.0
-Formentera Lady,1500.0,350.0
-Sailor's Tale,1500.0,350.0
-The Letters,1500.0,350.0
-Ladies of the Road,1500.0,350.0
-Prelude: Song of the Gulls,1500.0,350.0
-Islands,1500.0,350.0
-Larks' Tongues in Aspic, Part One,1500.0,350.0
-Book of Saturday,1500.0,350.0
-Exiles,1500.0,350.0
-Easy Money,1500.0,350.0
-The Talking Drum,1500.0,350.0
-Larks' Tongues in Aspic, Part Two,1500.0,350.0
-The Great Deceiver,1500.0,350.0
-Lament,1500.0,350.0
-We'll Let You Know,1500.0,350.0
-The Night Watch,1500.0,350.0
-Trio,1500.0,350.0
-The Mincer,1500.0,350.0
-Starless and Bible Black,1500.0,350.0
-Fracture,1500.0,350.0
-Red,1500.0,350.0
-Fallen Angel,1500.0,350.0
-One More Red Nightmare,1500.0,350.0
-Providence,1500.0,350.0
-Starless,1500.0,350.0
-Elephant Talk,1500.0,350.0
-Frame by Frame,1500.0,350.0
-Matte Kudasai,1500.0,350.0
-Indiscipline,1500.0,350.0
-Thela Hun Ginjeet,1500.0,350.0
-The Sheltering Sky,1500.0,350.0
-Discipline,1500.0,350.0
-Neal and Jack and Me,1500.0,350.0
-Heartbeat,1500.0,350.0
-Sartori in Tangier,1500.0,350.0
-Waiting Man,1500.0,350.0
-Neurotica,1500.0,350.0
-Two Hands,1500.0,350.0
-Absent Lovers,1500.0,350.0
-The Howler,1500.0,350.0
-Requiem,1500.0,350.0
-Three of a Perfect Pair,1500.0,350.0
-Model Man,1500.0,350.0
-Sleepless,1500.0,350.0
-Man with an Open Heart,1500.0,350.0
-Nuages (That Which Passes, Passes Like Clouds),1500.0,350.0
-Industry,1500.0,350.0
-Dig Me,1500.0,350.0
-No Warning,1500.0,350.0
-Larks' Tongues in Aspic, Part Three,1500.0,350.0
-King Crimson Barber Shop,1500.0,350.0
-Industrial Zone A,1500.0,350.0
-Industrial Zone B,1500.0,350.0
-VROOOM,1500.0,350.0
-Coda: Marine 475,1500.0,350.0
-Dinosaur,1500.0,350.0
-Walking on Air,1500.0,350.0
-B'Boom,1500.0,350.0
-THRAK,1500.0,350.0
-Inner Garden I,1500.0,350.0
-People,1500.0,350.0
-Radio I,1500.0,350.0
-One Time,1500.0,350.0
-Radio II,1500.0,350.0
-Inner Garden II,1500.0,350.0
-Sex Sleep Eat Drink Dream,1500.0,350.0
-VROOOM VROOOM,1500.0,350.0
-VROOOM VROOOM Coda,1500.0,350.0
-Coda: Marine 475,1500.0,350.0
-Deception of the Thrush,1500.0,350.0
-The ConstruKction of Light,1500.0,350.0
-Into the Frying Pan,1500.0,350.0
-FraKctured,1500.0,350.0
-The World's My Oyster Soup Kitchen Floor Wax Museum,1500.0,350.0
-Larks' Tongues in Aspic, Part Four,1500.0,350.0
-Coda: I Have a Dream,1500.0,350.0
-ProzaKc Blues,1500.0,350.0
-The Power to Believe I: A Capella,1500.0,350.0
-Level Five,1500.0,350.0
-Elektrik,1500.0,350.0
-Dangerous Curves,1500.0,350.0
-Facts of Life,1500.0,350.0
-Facts of Life: Intro,1500.0,350.0
-Happy with What You Have to Be Happy With,1500.0,350.0
-The Power to Believe II,1500.0,350.0
-Eyes Wide Open,1500.0,350.0
-Dangerous Curves,1500.0,350.0
-The Power to Believe III,1500.0,350.0
-The Power to Believe IV: Coda,1500.0,350.0
+21st Century Schizoid Man|1720.1602564648724|260.27316726259585
+I Talk to the Wind|1500.0|350.0
+Epitaph|1822.662545277274|223.98788009297857
+Moonchild|1192.4280759194012|232.6309403691534
+The Court of the Crimson King|1799.5134410731794|227.69269482500928
+Peace - A Beginning|1500.0|350.0
+Pictures of a City|1750.7131305712833|256.7051237830725
+Cadence and Cascade|1500.0|350.0
+In the Wake of Poseidon|1662.2120026057648|290.2305060910912
+Peace - A Theme|1662.2120026057648|290.2305060910912
+Cat Food|1500.0|350.0
+The Devil's Triangle|1500.0|350.0
+Peace - An End|1503.0893940122353|256.7051237830725
+Cirkus|1200.4865589268206|227.69269482500928
+Indoor Games|1500.0|350.0
+Happy Family|1500.0|253.3457704125118
+Lady of the Dancing Water|1279.8397435351276|260.27316726259585
+Lizard|1500.0|350.0
+Formentera Lady|1500.0|350.0
+Sailor's Tale|1500.0|350.0
+The Letters|1500.0|350.0
+Ladies of the Road|1500.0|350.0
+Prelude: Song of the Gulls|1500.0|350.0
+Islands|1500.0|253.3457704125118
+Larks' Tongues in Aspic, Part One|1500.0|350.0
+Book of Saturday|1750.7131305712833|256.7051237830725
+Exiles|1500.0|350.0
+Easy Money|1500.0|350.0
+The Talking Drum|1200.4865589268206|227.69269482500928
+Larks' Tongues in Aspic, Part Two|1500.0|350.0
+The Great Deceiver|1500.0|350.0
+Lament|1500.0|350.0
+We'll Let You Know|1496.9106059877647|256.7051237830725
+The Night Watch|1750.7131305712833|256.7051237830725
+Trio|1500.0|350.0
+The Mincer|1500.0|350.0
+Starless and Bible Black|1807.74784602133|290.6729436202245
+Fracture|1467.4561053395814|226.53979865673116
+Red|1729.9243359813502|250.81839051839725
+Fallen Angel|1790.4464651164785|269.19725664927097
+One More Red Nightmare|1669.9990635748406|275.2960828079151
+Providence|1354.9027074820765|215.42492021925898
+Starless|1747.2032520147093|253.3457704125118
+Elephant Talk|1652.9890390826056|230.40607422785777
+Frame by Frame|1824.5670388475505|218.4355321665774
+Matte Kudasai|1287.9988188428283|282.97806903824096
+Indiscipline|1337.7879973942352|290.2305060910912
+Thela Hun Ginjeet|1500.0|350.0
+The Sheltering Sky|1337.7879973942352|290.2305060910912
+Discipline|1531.8900116078619|250.44575641211748
+Neal and Jack and Me|1662.2120026057648|290.2305060910912
+Heartbeat|1500.0|350.0
+Sartori in Tangier|1500.0|350.0
+Waiting Man|1303.726898761165|265.0310598220272
+Neurotica|1500.0|350.0
+Two Hands|1500.0|350.0
+Absent Lovers|1500.0|350.0
+The Howler|1500.0|350.0
+Requiem|1500.0|350.0
+Three of a Perfect Pair|1662.2120026057648|290.2305060910912
+Model Man|1226.9403807293827|241.84823302950733
+Sleepless|1500.0|350.0
+Man with an Open Heart|1500.0|350.0
+Nuages (That Which Passes, Passes Like Clouds)|1416.2245419510966|286.40896925164793
+Industry|1500.0|350.0
+Dig Me|1500.0|350.0
+No Warning|1223.6540758018145|286.21742569352676
+Larks' Tongues in Aspic, Part Three|1503.0893940122353|256.7051237830725
+King Crimson Barber Shop|1400.1621863089401|227.69269482500928
+Industrial Zone A|1337.7879973942352|290.2305060910912
+Industrial Zone B|1269.775316057416|285.89364684571035
+VROOOM|1500.0|350.0
+Coda: Marine 475|1500.0|350.0
+Dinosaur|1500.0|350.0
+Walking on Air|1747.2032520147093|253.3457704125118
+B'Boom|1500.0|350.0
+THRAK|1500.0|350.0
+Inner Garden I|1500.0|350.0
+People|1500.0|350.0
+Radio I|1337.7879973942352|290.2305060910912
+One Time|1496.9106059877647|256.7051237830725
+Radio II|1500.0|350.0
+Inner Garden II|1500.0|350.0
+Sex Sleep Eat Drink Dream|1500.0|350.0
+VROOOM VROOOM|1500.0|350.0
+VROOOM VROOOM Coda|1227.4361208636221|239.99668651445356
+Coda: Marine 475|1500.0|350.0
+Deception of the Thrush|1500.0|350.0
+The ConstruKction of Light|1500.0|350.0
+Into the Frying Pan|1337.7879973942352|290.2305060910912
+FraKctured|1500.0|350.0
+The World's My Oyster Soup Kitchen Floor Wax Museum|1500.0|350.0
+Larks' Tongues in Aspic, Part Four|1662.2120026057648|290.2305060910912
+Coda: I Have a Dream|1500.0|350.0
+ProzaKc Blues|1619.4887220332478|205.3127297540371
+The Power to Believe I: A Capella|1337.7879973942352|290.2305060910912
+Level Five|1384.1558318914458|285.89364684571035
+Elektrik|1500.0|350.0
+Dangerous Curves|1550.4903727085973|256.6972237560781
+Facts of Life|1500.0|350.0
+Facts of Life: Intro|1337.7879973942352|290.2305060910912
+Happy with What You Have to Be Happy With|1269.775316057416|285.89364684571035
+The Power to Believe II|1500.0|350.0
+Eyes Wide Open|1500.0|350.0
+Dangerous Curves|1500.0|350.0
+The Power to Believe III|1500.0|350.0
+The Power to Believe IV: Coda|1337.7879973942352|290.2305060910912
